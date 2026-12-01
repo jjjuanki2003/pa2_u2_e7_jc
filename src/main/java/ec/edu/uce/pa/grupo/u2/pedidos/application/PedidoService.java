@@ -48,5 +48,12 @@ public class PedidoService {
         this.pedidoRepository.delete(id);
     }
 
+    public Optional<Pedido> buscarPorProductoNamed(String producto) {
+        return this.pedidoRepository.readByProductNamed(producto);
+    }
+
+    public Optional<Pedido> buscarPorNumeroNamed(String numero) {
+        return this.pedidoRepository.readByNumber(numero);
+    }
     
 }

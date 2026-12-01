@@ -18,8 +18,11 @@ public interface PedidoRepository {
 
     public Optional<Pedido> readByNumberNative(String numero);
 
+    public Optional<Pedido> readByNumberNamed(String numero);
+
     public List<Pedido> readAllNative();
     
+    public Optional<Pedido> readByProductNamed(String producto);
     //Update
     public void update(Pedido pedido);
     //Delete
