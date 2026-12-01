@@ -55,5 +55,13 @@ public class PedidoService {
     public Optional<Pedido> buscarPorNumeroNamed(String numero) {
         return this.pedidoRepository.readByNumber(numero);
     }
+
+    public Optional<Pedido> buscarPorProductoNamedNative(String producto) {
+        return this.pedidoRepository.readByProductNamedNative(producto);
+    }
+
+    public Optional<Pedido> buscarPorNumeroNamedNative(String numero){
+        return this.pedidoRepository.readByNumberNamedNative(numero);
+    }
     
 }

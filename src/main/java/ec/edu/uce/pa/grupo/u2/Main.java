@@ -45,13 +45,13 @@ public class Main implements QuarkusApplication {
     public int run(String... args) throws Exception {
 
         Pedido pedido = new Pedido();
-        pedido.setProducto("Producto 1");
+        pedido.setProducto("Producto 3");
         pedido.setPrecio(10.0);
-        pedido.setNumero("PDD-001");
+        pedido.setNumero("PDD-003");
 
         this.pedidoService.guardar(pedido);
 
-        Optional<Pedido> pedidoBuscado = this.pedidoService.buscarPorNumeroNamed("PDD-001");
+        Optional<Pedido> pedidoBuscado = this.pedidoService.buscarPorNumeroNamed("PDD-002");
         
         if(pedidoBuscado.isPresent()) {
             System.out.println("Pedido encontrado por número: " + pedidoBuscado.get());
@@ -60,7 +60,7 @@ public class Main implements QuarkusApplication {
         }
 
 
-        Optional<Pedido> pedidoBuscadoPorProducto = this.pedidoService.buscarPorProductoNamed("Producto 1");
+        Optional<Pedido> pedidoBuscadoPorProducto = this.pedidoService.buscarPorProductoNamed("Producto 2");
         
         if(pedidoBuscadoPorProducto.isPresent()) {
             System.out.println("Pedido encontrado por producto: " + pedidoBuscadoPorProducto.get());
@@ -68,6 +68,19 @@ public class Main implements QuarkusApplication {
             System.out.println("Pedido no encontrado");
         }
 
+        Optional<Pedido> pedidoBuscadoPorProductoNative = this.pedidoService.buscarPorProductoNamedNative("Producto 3");
+        if(pedidoBuscadoPorProductoNative.isPresent()) {
+            System.out.println("Pedido encontrado por producto NamedNative: " + pedidoBuscadoPorProductoNative.get());
+        } else {
+            System.out.println("Pedido no encontrado NamedNative");
+        }
+
+        Optional<Pedido> pedidoBuscadoPorNumeroNative = this.pedidoService.buscarPorNumeroNamedNative("PDD-003");
+        if(pedidoBuscadoPorNumeroNative.isPresent()) {
+            System.out.println("Pedido encontrado por número NamedNative: " + pedidoBuscadoPorNumeroNative.get());
+        } else {
+            System.out.println("Pedido no encontrado NamedNative");
+        }
         return 0;
 
     }
