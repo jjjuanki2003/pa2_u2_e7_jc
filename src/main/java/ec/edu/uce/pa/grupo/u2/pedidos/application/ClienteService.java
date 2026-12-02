@@ -35,4 +35,8 @@ public class ClienteService {
         this.clienteRepository.delete(id);
     }
 
+    public Optional<Cliente> buscraPorNombreNative(String nombre) {
+        return this.clienteRepository.readByNameNative(nombre);
+    }
+
 }

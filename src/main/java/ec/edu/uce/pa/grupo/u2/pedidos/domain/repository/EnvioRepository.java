@@ -10,6 +10,7 @@ public interface EnvioRepository {
     public void create(Envio envio);
     public Optional<Envio> read(Long id);
     public Optional<Envio> readByTransportista(String transportista);
+    public Optional<Envio> readByTransportistaNative (String transportista);
     public List<Envio> readAll();
     public void update(Envio envio);
     public void delete(Long id);

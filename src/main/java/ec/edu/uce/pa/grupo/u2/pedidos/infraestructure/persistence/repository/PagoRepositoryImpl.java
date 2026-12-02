@@ -3,11 +3,13 @@ package ec.edu.uce.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
 import java.util.List;
 import java.util.Optional;
 
+import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Envio;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Pago;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.PagoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
@@ -50,6 +52,16 @@ public class PagoRepositoryImpl implements PagoRepository{
     public List<Pago> readAll() {
         List<Pago> pagos = this.entityManager.createQuery("SELECT p FROM Pago p", Pago.class).getResultList();
         return pagos;
+    
+    }
+
+	@Override
+	public Optional<Pago> readByNumberNative(String numero) {
+	
+        Query myQuery = this.entityManager.createNativeQuery("SELECT * FROM pagos p WHERE p.pag_numero = :numero", Pago.class);
+        myQuery.setParameter("numero", numero);
+
+        return Optional.ofNullable((Pago)myQuery.getSingleResult());
     
     }
 

@@ -52,35 +52,33 @@ public class Main implements QuarkusApplication {
 
     
 
-/*
         Cliente cliente = new Cliente();
         cliente.setNombre("Juanki");
         cliente.setApellido("Caranqui");
         cliente.setCedula("1754103164");
         cliente.setTelefono("+593 9957 061 20");
         this.clienteService.guardar(cliente);
-
-        Optional<Cliente> cliente1 = clienteService.buscarPorId(1L);
+        Optional<Cliente> clienteByNative = this.clienteService.buscraPorNombreNative("Juanki");
+        if(clienteByNative.isPresent()){
+            System.out.println("Cliente encontrado: " + clienteByNative.get());
+        } else {
+            System.out.println("Cliente no encontrado");
+        }
         
-        cliente.setTelefono("+593 9630 577 88");
-        
-        clienteService.actualizar(cliente);
-
-        clienteService.eliminar(1L);
 
 
-        
         Envio envio = new Envio();
         envio.setDireccionDestino("San Juan de Calderón");
         envio.setFechaEnvio(LocalDateTime.now());
         envio.setFechaEntrega(LocalDateTime.now());
         envio.setTransportista("Ismael");
         this.envioService.guardar(envio);
-
-        Optional<Envio> envio1 = envioService.findById(1L);
-        envio.setTransportista("Kevin");
-        envioService.actualizar(envio);
-        envioService.eliminar(1L);
+        Optional<Envio> envioByNative = this.envioService.buscarPorTransportistaNative("Ismael");
+        if(envioByNative.isPresent()){
+            System.out.println("Envío encontrado: " +envioByNative.get());
+        } else {
+            System.out.println("Envío no encontrado");
+        }
 
         
         Pago pago = new Pago();
@@ -88,12 +86,15 @@ public class Main implements QuarkusApplication {
         pago.setFechaPago(LocalDateTime.of(2025, 1, 19, 20, 8));
         pago.setMetodoPago("Paypal");
         pago.setEstado("Pagado");
+        pago.setNumero("PAG_001");
         this.pagoService.guardar(pago);
+        Optional<Pago> pagoByNative = this.pagoService.buscarPorNumeroNative("PAG_001");
+        if(pagoByNative.isPresent()){
+            System.out.println("Pago encontrado: " +pagoByNative.get());
+        } else {
+            System.out.println("Pago no encontrado");
+        }
 
-        Optional<Pago> pago1 = pagoService.findById(1L);
-        pago.setMonto(new BigDecimal("990"));
-        pagoService.actualizar(pago);
-        pagoService.eliminar(1L);
 
         Producto producto = new Producto();
         producto.setNombre("Laptop");
@@ -101,12 +102,13 @@ public class Main implements QuarkusApplication {
         producto.setPrecio(new BigDecimal("444.2"));
         producto.setStock(1);
         this.productoService.guardar(producto);
+        Optional<Producto> productoByNative = this.productoService.buscarPorNombreNative("Laptop");
+        if(productoByNative.isPresent()){
+            System.out.println("Producto encontrado: " + productoByNative.get());
+        } else {
+            System.out.println("Producto no encontrado");
+        }
 
-        Optional<Producto> proucto1 = productoService.findById(1L);
-        producto.setStock(5);
-        productoService.actualizar(producto);
-        productoService.eliminar(1L);
-*/
         Venta venta = new Venta();
         venta.setNumeroVenta("VT_01");
         venta.setFecha(LocalDateTime.now());
@@ -114,16 +116,12 @@ public class Main implements QuarkusApplication {
         venta.setDescuento(new BigDecimal("0.08"));
         venta.setTotal(venta.getSubtotal().subtract(venta.getSubtotal().multiply(venta.getDescuento())));
         ventaService.guardar(venta);
-
-        Optional<Venta> venta1 = ventaService.buscarPorId(1L);
-        venta.setDescuento(new BigDecimal("0.1"));
-        ventaService.actualizar(venta);
-        ventaService.borrar(1L);
-        
-    
-   //CREATE (insert)
-        //READ (find)
-
+        Optional<Venta> ventaByNative = this.ventaService.bscarPorNumeroNative("VT_01");
+        if(ventaByNative.isPresent()){
+            System.out.println("Venta encontrada: " + ventaByNative.get());
+        } else {
+            System.out.println("Vneta no encontrada");
+        }
 
         return 0;
 

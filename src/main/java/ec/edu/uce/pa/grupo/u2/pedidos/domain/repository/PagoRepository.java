@@ -13,6 +13,8 @@ public interface PagoRepository {
 
     public Optional<Pago> readByNumber(String numero);
 
+    public Optional<Pago> readByNumberNative(String numero);
+    
     public List<Pago> readAll();
     public void update(Pago pago);
     public void delete(Long id);

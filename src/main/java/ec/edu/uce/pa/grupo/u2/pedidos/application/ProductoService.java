@@ -34,4 +34,8 @@ public class ProductoService {
     public void eliminar(Long id) { 
         this.pedidoRepository.delete(id);
     }
+
+    public Optional<Producto> buscarPorNombreNative(String nombre) {
+        return this.pedidoRepository.readByNombreNative(nombre);
+    }
 }

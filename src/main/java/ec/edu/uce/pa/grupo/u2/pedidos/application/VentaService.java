@@ -34,4 +34,8 @@ public class VentaService {
     public void borrar(Long id) { 
         this.ventaRepository.delete(id);
     }
+
+    public Optional<Venta> bscarPorNumeroNative(String numeroVenta) {
+        return this.ventaRepository.readByNumberNative(numeroVenta);
+    }
 }

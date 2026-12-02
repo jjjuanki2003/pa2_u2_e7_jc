@@ -3,11 +3,13 @@ package ec.edu.uce.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
 import java.util.List;
 import java.util.Optional;
 
+import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Pago;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Venta;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.VentaRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped 
@@ -52,6 +54,18 @@ public class VentaRepositoryImpl implements VentaRepository {
     public List<Venta> readAll() {
         List<Venta> ventas = this.entityManager.createQuery("SELECT * FROM Venta", Venta.class).getResultList();
         return ventas;
+    }
+
+
+    @Override
+    public Optional<Venta> readByNumberNative(String numeroVenta) {
+   
+        
+        Query myQuery = this.entityManager.createNativeQuery("SELECT * FROM ventas v WHERE v.ven_numero_venta = :numeroVenta", Venta.class);
+        myQuery.setParameter("numeroVenta", numeroVenta);
+
+        return Optional.ofNullable((Venta)myQuery.getSingleResult());
+    
     }  
 
 }

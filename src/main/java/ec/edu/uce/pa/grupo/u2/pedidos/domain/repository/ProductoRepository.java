@@ -10,6 +10,7 @@ public interface ProductoRepository {
     public void create(Producto producto);
     public Optional<Producto> read(Long id);
     public Optional<Producto> readByNombre(String nombre);
+    public Optional<Producto> readByNombreNative(String nombre);
     public List<Producto> readAll();
     public void update(Producto producto);
     public void delete(Long id);

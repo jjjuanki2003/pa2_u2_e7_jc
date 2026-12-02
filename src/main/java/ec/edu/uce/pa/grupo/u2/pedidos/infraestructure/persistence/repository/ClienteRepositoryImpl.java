@@ -2,11 +2,13 @@ package ec.edu.uce.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
 
 import java.util.Optional;
 
+
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Cliente;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.ClienteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped 
@@ -49,6 +51,15 @@ public class ClienteRepositoryImpl implements ClienteRepository{
     public void delete(Long id) {
         read(id).ifPresent(entityManager::remove);
     }
+
+	@Override
+	public Optional<Cliente> readByNameNative(String nombre) {
+		
+        Query myQuery = this.entityManager.createNativeQuery("SELECT * FROM clientes c WHERE c.cli_nombre = :nombre", Cliente.class);
+        myQuery.setParameter("nombre", nombre);
+
+        return Optional.ofNullable((Cliente)myQuery.getSingleResult());
+	}
 
     
 

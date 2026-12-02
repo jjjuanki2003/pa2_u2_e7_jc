@@ -35,4 +35,8 @@ public class EnvioService {
     public void eliminar(Long id) {
         this.envioRepository.delete(id);
     }
+
+    public Optional<Envio> buscarPorTransportistaNative(String transportista) {
+        return this.envioRepository.readByTransportistaNative(transportista);
+    }
 }

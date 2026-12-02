@@ -8,6 +8,7 @@ import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.EnvioRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped 
@@ -51,6 +52,15 @@ public class EnvioRepositoryImpl implements EnvioRepository{
         List<Envio> envios = this.entityManager.createQuery("SELECT e FROM Envio e", Envio.class).getResultList();
         return envios;
         
+    }
+
+    @Override
+    public Optional<Envio> readByTransportistaNative(String transportista) {
+        Query myQuery = this.entityManager.createNativeQuery("SELECT * FROM envios v WHERE v.env_transportista = :transportista", Envio.class);
+        myQuery.setParameter("transportista", transportista);
+
+        return Optional.ofNullable((Envio)myQuery.getSingleResult());
+    
     }
 
     

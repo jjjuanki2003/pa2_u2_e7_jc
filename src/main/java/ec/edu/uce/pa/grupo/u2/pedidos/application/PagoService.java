@@ -34,4 +34,8 @@ public class PagoService {
     public void eliminar(Long id) {
         this.pagoRepository.delete(id);
     }
+
+    public Optional<Pago> buscarPorNumeroNative(String numero) {
+        return this.pagoRepository.readByNumberNative(numero);
+    }
 }

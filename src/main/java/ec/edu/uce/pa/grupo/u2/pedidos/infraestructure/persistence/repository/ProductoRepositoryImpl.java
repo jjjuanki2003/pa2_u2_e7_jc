@@ -3,11 +3,13 @@ package ec.edu.uce.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
 import java.util.List;
 import java.util.Optional;
 
+import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Pago;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Producto;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.ProductoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped 
@@ -49,6 +51,17 @@ public class ProductoRepositoryImpl implements ProductoRepository{
     public List<Producto> readAll() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'readAll'");
+    }
+
+    @Override
+    public Optional<Producto> readByNombreNative(String nombre) {
+    
+        
+        Query myQuery = this.entityManager.createNativeQuery("SELECT * FROM productos p WHERE p.prod_nombre = :nombre", Producto.class);
+        myQuery.setParameter("nombre", nombre);
+
+        return Optional.ofNullable((Producto)myQuery.getSingleResult());
+    
     }
 
 }
