@@ -81,7 +81,17 @@ public class Main implements QuarkusApplication {
         } else {
             System.out.println("Pedido no encontrado NamedNative");
         }
+
+        Optional<Pedido> pedidoBuscadoPorNumeroCriterial = this.pedidoService.buscarPorNumeroCriterial("PDD-003");
+        if(pedidoBuscadoPorNumeroCriterial.isPresent()) {
+            System.out.println("Pedido encontrado por número Criterial: " + pedidoBuscadoPorNumeroCriterial.get());
+        } else {
+            System.out.println("Pedido no encontrado Criterial");
+        }
+
         return 0;
+
+        
 
     }
 
