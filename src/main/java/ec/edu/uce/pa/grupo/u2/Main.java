@@ -20,7 +20,6 @@ import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
 import jakarta.inject.Inject;
-
     
 
 @QuarkusMain 
@@ -51,87 +50,82 @@ public class Main implements QuarkusApplication {
     @Override
     public int run(String... args) throws Exception {
 
-        /*
-        
+    
+
+/*
         Cliente cliente = new Cliente();
         cliente.setNombre("Juanki");
         cliente.setApellido("Caranqui");
         cliente.setCedula("1754103164");
         cliente.setTelefono("+593 9957 061 20");
         this.clienteService.guardar(cliente);
-        */ 
+
+        Optional<Cliente> cliente1 = clienteService.buscarPorId(1L);
         
-        /*
+        cliente.setTelefono("+593 9630 577 88");
+        
+        clienteService.actualizar(cliente);
+
+        clienteService.eliminar(1L);
+
+
+        
         Envio envio = new Envio();
         envio.setDireccionDestino("San Juan de Calderón");
         envio.setFechaEnvio(LocalDateTime.now());
         envio.setFechaEntrega(LocalDateTime.now());
         envio.setTransportista("Ismael");
         this.envioService.guardar(envio);
-        */
 
-         /*
+        Optional<Envio> envio1 = envioService.findById(1L);
+        envio.setTransportista("Kevin");
+        envioService.actualizar(envio);
+        envioService.eliminar(1L);
+
+        
         Pago pago = new Pago();
         pago.setMonto(new BigDecimal("888.8"));
         pago.setFechaPago(LocalDateTime.of(2025, 1, 19, 20, 8));
         pago.setMetodoPago("Paypal");
         pago.setEstado("Pagado");
-        pago.setNumero("PG_001");
         this.pagoService.guardar(pago);
-         */
 
-        /* 
-        Pedido pedido = new Pedido();
-        pedido.setProducto("pc");
-        pedido.setPrecio(200.0);
-        pedido.setFecha(LocalDateTime.now());
-        this.pedidoService.guardar(pedido);
-         */
+        Optional<Pago> pago1 = pagoService.findById(1L);
+        pago.setMonto(new BigDecimal("990"));
+        pagoService.actualizar(pago);
+        pagoService.eliminar(1L);
 
-        /*
-        
-        
         Producto producto = new Producto();
         producto.setNombre("Laptop");
         producto.setDescripcion("ASUS TUF GAMING");
         producto.setPrecio(new BigDecimal("444.2"));
         producto.setStock(1);
-        this.productoService.guardar(producto); 
-        */
+        this.productoService.guardar(producto);
 
- 
+        Optional<Producto> proucto1 = productoService.findById(1L);
+        producto.setStock(5);
+        productoService.actualizar(producto);
+        productoService.eliminar(1L);
+*/
         Venta venta = new Venta();
-        venta.setNumeroVenta("VT_001");
+        venta.setNumeroVenta("VT_01");
         venta.setFecha(LocalDateTime.now());
         venta.setSubtotal(new BigDecimal("900"));
         venta.setDescuento(new BigDecimal("0.08"));
         venta.setTotal(venta.getSubtotal().subtract(venta.getSubtotal().multiply(venta.getDescuento())));
         ventaService.guardar(venta);
 
-
-        Optional<Venta> envio2 = this.ventaService.buscarPorId(1L);
-        if(envio2.isPresent()){
-            System.out.println("Venta encontrada:" + envio2.get());
-        } else {
-            System.out.println("Venta no enocntrado");
-        }
-
-        venta.setDescuento(new BigDecimal(0.1));
-        this.ventaService.actualizar(venta);
-
-
-        Optional<Venta> pagoPorNumero = this.ventaService.buscarPorNumero("VT_001");
-        if(pagoPorNumero.isPresent()){
-            System.out.println("Venta por número encontrado:" + pagoPorNumero.get());
-        } else {
-            System.out.println("Pago no enocntrado");
-        }
-
-        ventaService.borrar(1L);;
-        return 0;
-
-     
+        Optional<Venta> venta1 = ventaService.buscarPorId(1L);
+        venta.setDescuento(new BigDecimal("0.1"));
+        ventaService.actualizar(venta);
+        ventaService.borrar(1L);
         
+    
+   //CREATE (insert)
+        //READ (find)
+
+
+        return 0;
 
     }
 
