@@ -43,4 +43,8 @@ public class EnvioService {
     public Optional<Envio> buscarPorTransportistaNamed(String transportista){
         return this.envioRepository.readByTransportistaNamed(transportista);
     }
+
+    public Optional<Envio> buscarPorTransportistaNamedNative(String transportista){
+        return this.envioRepository.readByTransportistaNamedNative(transportista);
+    }
 }

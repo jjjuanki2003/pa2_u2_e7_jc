@@ -78,6 +78,17 @@ public class VentaRepositoryImpl implements VentaRepository {
             venta = query.getResultList().get(0);
         }
         return Optional.ofNullable(venta);
+    }
+
+
+    @Override
+    public Optional<Venta> readByNumeroNamedNative(String numeroVenta) {
+    
+        TypedQuery<Venta> query = this.entityManager.createNamedQuery("Venta.buscarPorNumeroNamedNative", Venta.class);
+        query.setParameter("numeroVenta", numeroVenta);
+        Venta venta = null;
+        if(!query.getResultList().isEmpty()) venta = query.getResultList().get(0);
+        return Optional.ofNullable(venta);
     }  
 
 }

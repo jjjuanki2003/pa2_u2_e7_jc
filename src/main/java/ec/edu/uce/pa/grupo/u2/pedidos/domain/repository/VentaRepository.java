@@ -14,6 +14,7 @@ public interface VentaRepository {
     public Optional<Venta> readByNumber(String numeroVenta);
     public Optional<Venta> readByNumberNative(String numeroVenta);
     public Optional<Venta> readByNumerNamed(String numeroVenta);
+    public Optional<Venta> readByNumeroNamedNative(String numeroVenta);
     public List<Venta> readAll();
 
     //Update

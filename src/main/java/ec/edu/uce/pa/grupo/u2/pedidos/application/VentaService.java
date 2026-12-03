@@ -41,4 +41,7 @@ public class VentaService {
     public Optional<Venta> bscarPorNumeroNative(String numeroVenta) {
         return this.ventaRepository.readByNumberNative(numeroVenta);
     }
+    public Optional<Venta> bscarPorNumeroNamedNative(String numeroVenta) {
+        return this.ventaRepository.readByNumeroNamedNative(numeroVenta);
+    }
 }

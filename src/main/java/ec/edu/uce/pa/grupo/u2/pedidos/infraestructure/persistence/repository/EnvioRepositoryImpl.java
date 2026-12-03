@@ -75,6 +75,18 @@ public class EnvioRepositoryImpl implements EnvioRepository{
         return Optional.ofNullable(envio);
     }
 
+    @Override
+    public Optional<Envio> readByTransportistaNamedNative(String transportista) {
+        
+        TypedQuery<Envio> query = this.entityManager.createNamedQuery("Envio.buscarPorTransportistaNamedNative", Envio.class);
+        query.setParameter("transportista", transportista);
+        Envio envio = null;
+        if(!query.getResultList().isEmpty()){
+            envio = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(envio);
+    }
+
     
 
 }

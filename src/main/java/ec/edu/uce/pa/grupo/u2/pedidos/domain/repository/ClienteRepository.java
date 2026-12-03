@@ -11,6 +11,7 @@ public interface ClienteRepository {
     public Optional<Cliente> readByName(String nombre);
     public Optional<Cliente> readByNameNative(String nombre);
     public Optional<Cliente> readByNameNamed(String nombre);
+    public Optional<Cliente> readByNameNamedNative(String nombre);
     public Optional<Cliente> readAll();
     public void update(Cliente cliente);
     public void delete(Long id);

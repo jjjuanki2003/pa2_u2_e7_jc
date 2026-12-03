@@ -8,11 +8,11 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 
-@ApplicationScoped 
-@Transactional 
+@ApplicationScoped
+@Transactional
 public class ClienteService {
 
-    @Inject 
+    @Inject
     private ClienteRepository clienteRepository;
 
     public void guardar(Cliente cliente) {
@@ -43,5 +43,8 @@ public class ClienteService {
         return this.clienteRepository.readByNameNamed(nombre);
     }
 
-    
+    public Optional<Cliente> buscarPorNombreNamedNative(String nombre) {
+        return this.clienteRepository.readByNameNamedNative(nombre);
+    }
+
 }

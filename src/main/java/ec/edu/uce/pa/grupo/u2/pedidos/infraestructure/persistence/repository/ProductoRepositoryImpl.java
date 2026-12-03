@@ -77,4 +77,15 @@ public class ProductoRepositoryImpl implements ProductoRepository{
         return Optional.ofNullable(producto);
     }
 
+    @Override
+    public Optional<Producto> readByNameNamedNative(String nombre) {
+
+        TypedQuery<Producto> query = this.entityManager.createNamedQuery("Producto.buscarPorNombreNamedNative", Producto.class);
+        query.setParameter("nombre", nombre);
+        Producto producto = null;
+        if(!query.getResultList().isEmpty()){
+            producto = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(producto);
+    }
 }

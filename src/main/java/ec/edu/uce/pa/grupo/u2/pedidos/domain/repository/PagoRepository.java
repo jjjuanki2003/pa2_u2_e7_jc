@@ -16,7 +16,8 @@ public interface PagoRepository {
     public Optional<Pago> readByNumberNative(String numero);
 
     public Optional<Pago> readByNumberNamed(String numero);
-    
+
+    public Optional<Pago> readByNumberNamedNative(String numero);
     public List<Pago> readAll();
     public void update(Pago pago);
     public void delete(Long id);
