@@ -89,9 +89,19 @@ public class Main implements QuarkusApplication {
             System.out.println("Pedido no encontrado Criterial");
         }
 
-        return 0;
+        List<Pedido> pedidosFiltrados = this.pedidoService.buscarAllFiltros("PDD-003", "Producto 3", 5.0);
+        pedidosFiltrados.forEach(System.out::println);
 
-        
+        List<Pedido> pedidosFiltrados2 = this.pedidoService.buscarAllFiltros(null, "Producto 3", null);
+        pedidosFiltrados2.forEach(System.out::println);
+
+        List<Pedido> pedidosFiltrados3 = this.pedidoService.buscarAllFiltros(null, null, 5.0);
+        pedidosFiltrados3.forEach(System.out::println);
+
+        List<Pedido> pedidosFiltrados4 = this.pedidoService.buscarAllFiltros("PDD-003", null, null);
+
+
+        return 0;
 
     }
 

@@ -29,10 +29,15 @@ public interface PedidoRepository {
     public Optional<Pedido> readByNumberNamedNative(String numero);
     
     public Optional<Pedido> readByNumberCriterial(String numeroParametro);
+  
+    public List<Pedido> readAllFiltros(String numero, String producto, Double precioMinimo);
     //Update
     public void update(Pedido pedido);
     //Delete
     public void delete(Integer id);
+
+
+    
 
 
 }
