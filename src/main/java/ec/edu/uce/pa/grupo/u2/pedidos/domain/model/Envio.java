@@ -6,9 +6,14 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
+@NamedQueries ({
+    @NamedQuery(name = "Envio.buscarPorTransportista",query = "SELECT e FROM Envio e WHERE e.transportista = :transportista " )
+})
 @Entity 
 @Table (name = "envios")
 public class Envio {

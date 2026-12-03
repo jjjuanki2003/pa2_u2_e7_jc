@@ -3,7 +3,6 @@ package ec.edu.uce.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
 import java.util.List;
 import java.util.Optional;
 
-import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Pago;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Venta;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.VentaRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -66,6 +65,19 @@ public class VentaRepositoryImpl implements VentaRepository {
 
         return Optional.ofNullable((Venta)myQuery.getSingleResult());
     
+    }
+
+
+    @Override
+    public Optional<Venta> readByNumerNamed(String numeroVenta) {
+    
+        TypedQuery<Venta> query = this.entityManager.createNamedQuery("Venta.buscarPorNumero", Venta.class);
+        query.setParameter("numeroVenta", numeroVenta);
+        Venta venta = null;
+        if(!query.getResultList().isEmpty()) {
+            venta = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(venta);
     }  
 
 }

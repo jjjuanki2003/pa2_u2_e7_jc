@@ -10,6 +10,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
+
 @Entity //esta clase/entidad es administrada por Jakarta Persistence API (JPA)
 @Table (name = "pedidos") //nombre de la tabla en la base de datos
 public class Pedido {

@@ -3,7 +3,6 @@ package ec.edu.uce.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
 import java.util.List;
 import java.util.Optional;
 
-import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Envio;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Pago;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.PagoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -62,6 +61,19 @@ public class PagoRepositoryImpl implements PagoRepository{
         myQuery.setParameter("numero", numero);
 
         return Optional.ofNullable((Pago)myQuery.getSingleResult());
+    
+    }
+
+    @Override
+    public Optional<Pago> readByNumberNamed(String numero) {
+        
+        TypedQuery<Pago> query = this.entityManager.createNamedQuery("Pago.buscarPorNumero", Pago.class);
+        query.setParameter("numero", numero);
+        Pago pago = null;
+        if(!query.getResultList().isEmpty()) {
+            pago = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(pago);
     
     }
 

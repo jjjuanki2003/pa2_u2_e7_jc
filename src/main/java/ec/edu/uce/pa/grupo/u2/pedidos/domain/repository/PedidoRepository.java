@@ -15,7 +15,6 @@ public interface PedidoRepository {
     public Optional<Pedido> readByNumber(String numero);
 
     public List<Pedido> readAll();
-    
     //Update
     public void update(Pedido pedido);
     //Delete

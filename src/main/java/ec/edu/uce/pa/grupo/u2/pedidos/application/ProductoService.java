@@ -38,4 +38,8 @@ public class ProductoService {
     public Optional<Producto> buscarPorNombreNative(String nombre) {
         return this.pedidoRepository.readByNombreNative(nombre);
     }
+
+    public Optional<Producto> buscarPorNombreNamed(String nombre) {
+        return this.pedidoRepository.readByNameNamed(nombre);   
+    }
 }

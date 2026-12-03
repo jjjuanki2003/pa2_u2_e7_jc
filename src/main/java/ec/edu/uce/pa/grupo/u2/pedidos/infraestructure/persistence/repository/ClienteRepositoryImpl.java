@@ -61,6 +61,18 @@ public class ClienteRepositoryImpl implements ClienteRepository{
         return Optional.ofNullable((Cliente)myQuery.getSingleResult());
 	}
 
+    @Override
+    public Optional<Cliente> readByNameNamed(String nombre) {
+        TypedQuery<Cliente> query = this.entityManager.createNamedQuery("Cliente.buscarPorNombre", Cliente.class);
+        query.setParameter("nombre", nombre);
+        Cliente cliente = null;
+        if(!query.getResultList().isEmpty()){
+            cliente = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(cliente);
+        
+    }
+
     
 
 }

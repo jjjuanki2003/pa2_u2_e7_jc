@@ -53,7 +53,7 @@ public class ProductoRepositoryImpl implements ProductoRepository{
         throw new UnsupportedOperationException("Unimplemented method 'readAll'");
     }
 
-    @Override
+    @Override   
     public Optional<Producto> readByNombreNative(String nombre) {
     
         
@@ -62,6 +62,19 @@ public class ProductoRepositoryImpl implements ProductoRepository{
 
         return Optional.ofNullable((Producto)myQuery.getSingleResult());
     
+    }
+
+    @Override
+    public Optional<Producto> readByNameNamed(String nombre) {
+       
+        TypedQuery<Producto> query = this.entityManager.createNamedQuery("Producto.buscarPorNombre", Producto.class);
+        query.setParameter("nombre", nombre);
+        Producto producto = null;
+        if(!query.getResultList().isEmpty()) {
+            producto = query.getResultList().get(0);
+        }
+
+        return Optional.ofNullable(producto);
     }
 
 }

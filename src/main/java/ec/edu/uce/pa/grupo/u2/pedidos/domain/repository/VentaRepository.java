@@ -13,7 +13,9 @@ public interface VentaRepository {
     public Optional<Venta> read(Long id);
     public Optional<Venta> readByNumber(String numeroVenta);
     public Optional<Venta> readByNumberNative(String numeroVenta);
+    public Optional<Venta> readByNumerNamed(String numeroVenta);
     public List<Venta> readAll();
+
     //Update
     public void update(Venta venta);
     //Delete

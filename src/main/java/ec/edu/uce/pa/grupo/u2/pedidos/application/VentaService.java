@@ -26,6 +26,9 @@ public class VentaService {
     public Optional<Venta> buscarPorNumero(String numeroVenta) {
         return this.ventaRepository.readByNumber(numeroVenta);
     } 
+    public Optional<Venta> buscarPorNumeroNamed(String numeroVenta) {
+        return this.ventaRepository.readByNumerNamed(numeroVenta);
+    }
 
     public void actualizar(Venta venta) {
         this.ventaRepository.update(venta);
