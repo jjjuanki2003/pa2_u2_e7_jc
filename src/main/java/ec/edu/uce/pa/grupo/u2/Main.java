@@ -9,7 +9,15 @@ import ec.edu.uce.pa.grupo.u2.pedidos.application.PagoService;
 import ec.edu.uce.pa.grupo.u2.pedidos.application.PedidoService;
 import ec.edu.uce.pa.grupo.u2.pedidos.application.ProductoService;
 import ec.edu.uce.pa.grupo.u2.pedidos.application.VentaService;
+
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
+
+import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Cliente;
+import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Envio;
+import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Pago;
+import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Producto;
+import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Venta;
+
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -51,23 +59,7 @@ public class Main implements QuarkusApplication {
 
         this.pedidoService.guardar(pedido);
 
-        Optional<Pedido> pedidoBuscado = this.pedidoService.buscarPorNumeroNamed("PDD-002");
         
-        if(pedidoBuscado.isPresent()) {
-            System.out.println("Pedido encontrado por número: " + pedidoBuscado.get());
-        } else {
-            System.out.println("Pedido no encontrado");
-        }
-
-
-        Optional<Pedido> pedidoBuscadoPorProducto = this.pedidoService.buscarPorProductoNamed("Producto 2");
-        
-        if(pedidoBuscadoPorProducto.isPresent()) {
-            System.out.println("Pedido encontrado por producto: " + pedidoBuscadoPorProducto.get());
-        } else {
-            System.out.println("Pedido no encontrado");
-        }
-
         Optional<Pedido> pedidoBuscadoPorProductoNative = this.pedidoService.buscarPorProductoNamedNative("Producto 3");
         if(pedidoBuscadoPorProductoNative.isPresent()) {
             System.out.println("Pedido encontrado por producto NamedNative: " + pedidoBuscadoPorProductoNative.get());
@@ -89,7 +81,8 @@ public class Main implements QuarkusApplication {
             System.out.println("Pedido no encontrado Criterial");
         }
 
-        List<Pedido> pedidosFiltrados = this.pedidoService.buscarAllFiltros("PDD-003", "Producto 3", 5.0);
+
+     /*    List<Pedido> pedidosFiltrados = this.pedidoService.buscarAllFiltros("PDD-003", "Producto 3", 5.0);
         pedidosFiltrados.forEach(System.out::println);
 
         List<Pedido> pedidosFiltrados2 = this.pedidoService.buscarAllFiltros(null, "Producto 3", null);
@@ -99,8 +92,8 @@ public class Main implements QuarkusApplication {
         pedidosFiltrados3.forEach(System.out::println);
 
         List<Pedido> pedidosFiltrados4 = this.pedidoService.buscarAllFiltros("PDD-003", null, null);
-
-
+        pedidosFiltrados4.forEach(System.out::println);
+ */
         return 0;
 
     }
